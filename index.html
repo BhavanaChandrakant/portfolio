@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bhavana Chandrakant | Portfolio</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f5f7fb;
+    color:#111827;
+}
+
+header{
+    width:100%;
+    background:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+nav a{
+    text-decoration:none;
+    margin-left:25px;
+    color:#374151;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#2563eb;
+}
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:60px;
+    padding:60px 8%;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    flex:1;
+    min-width:300px;
+}
+
+.hero-text h1{
+    font-size:52px;
+    margin-bottom:15px;
+    line-height:1.2;
+}
+
+.hero-text h1 span{
+    color:#2563eb;
+}
+
+.hero-text h2{
+    color:#6b7280;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    color:#4b5563;
+    line-height:1.8;
+    margin-bottom:30px;
+    font-size:17px;
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 25px;
+    background:#2563eb;
+    color:white;
+    border-radius:8px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+.hero-img img{
+    width:320px;
+    height:320px;
+    object-fit:cover;
+    border-radius:50%;
+    border:8px solid white;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+section{
+    padding:80px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:38px;
+    margin-bottom:50px;
+    color:#2563eb;
+}
+
+.about-box{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.about-box p{
+    line-height:1.9;
+    color:#4b5563;
+    font-size:17px;
+}
+
+.skills-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+}
+
+.skill-card{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.skill-card i{
+    font-size:45px;
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.skill-card h3{
+    margin-bottom:10px;
+}
+
+.projects-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.project-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-5px);
+}
+
+.project-card h3{
+    margin-bottom:15px;
+    color:#2563eb;
+}
+
+.project-card p{
+    color:#4b5563;
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+.tags span{
+    display:inline-block;
+    background:#dbeafe;
+    color:#1d4ed8;
+    padding:6px 12px;
+    border-radius:20px;
+    margin:4px;
+    font-size:13px;
+}
+
+.achievement-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.achievement-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.achievement-card h3{
+    margin-bottom:15px;
+    color:#2563eb;
+}
+
+.achievement-card p{
+    line-height:1.8;
+    color:#4b5563;
+    margin-bottom:20px;
+}
+
+.experience-box{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.experience-box h3{
+    margin-bottom:10px;
+}
+
+.experience-box h4{
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.experience-box p{
+    line-height:1.8;
+    color:#4b5563;
+    margin-bottom:20px;
+}
+
+.contact-container{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.contact-box{
+    background:white;
+    padding:18px 25px;
+    border-radius:12px;
+    text-decoration:none;
+    color:#111827;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    transition:0.3s;
+}
+
+.contact-box:hover{
+    transform:translateY(-3px);
+    color:#2563eb;
+}
+
+footer{
+    background:white;
+    padding:25px;
+    text-align:center;
+    color:#6b7280;
+    margin-top:50px;
+}
+
+@media(max-width:768px){
+
+.hero-text h1{
+    font-size:40px;
+}
+
+.hero-img img{
+    width:250px;
+    height:250px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">Bhavana.dev</div>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>Hello, I'm <span>Bhavana Chandrakant</span></h1>
+
+        <h2>Computer Science Graduate</h2>
+
+        <p>
+            Passionate Computer Science graduate interested in Java development,
+            backend technologies, full-stack applications, and software engineering.
+            Looking for opportunities to start my professional career and grow as a developer.
+        </p>
+
+        <a href="#projects" class="btn">View Projects</a>
+
+    </div>
+
+    <div class="hero-img">
+
+        <!-- ADD YOUR PHOTO -->
+        <img src="photo.jpg" alt="Bhavana Chandrakant">
+
+    </div>
+
+</section>
+
+<section id="about">
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-box">
+
+        <p>
+            I am a recent Computer Science graduate with strong interest in Java programming,
+            software development, and web technologies. I enjoy learning new technologies,
+            solving real-world problems, and building clean user-friendly applications.
+            I have worked on academic and personal projects that helped me improve my
+            backend development, frontend development, and machine learning skills.
+        </p>
+
+    </div>
+
+</section>
+
+<section id="skills">
+
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-container">
+
+        <div class="skill-card">
+            <i class="ti ti-brand-java"></i>
+            <h3>Java</h3>
+            <p>Core Java, OOPs, Collections</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="ti ti-server"></i>
+            <h3>Backend</h3>
+            <p>Spring Boot, REST APIs, JDBC</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="ti ti-world"></i>
+            <h3>Frontend</h3>
+            <p>HTML, CSS, JavaScript, React</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="ti ti-database"></i>
+            <h3>Database</h3>
+            <p>MySQL, SQL Queries</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="projects">
+
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects-container">
+
+        <div class="project-card">
+
+            <h3>WealthWise</h3>
+
+            <p>
+                A finance management application developed to help users track expenses,
+                manage savings, and organize investment planning efficiently.
+            </p>
+
+            <div class="tags">
+                <span>Java</span>
+                <span>Spring Boot</span>
+                <span>MySQL</span>
+                <span>React</span>
+            </div>
+
+        </div>
+
+        <div class="project-card">
+
+            <h3>Student Performance Prediction</h3>
+
+            <p>
+                Machine learning based project used to analyze student datasets
+                and predict academic performance using performance indicators.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>Machine Learning</span>
+                <span>Flask</span>
+                <span>Data Analysis</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="achievements">
+
+    <h2 class="section-title">Achievements</h2>
+
+    <div class="achievement-container">
+
+        <div class="achievement-card">
+
+            <h3>NPTEL Certification</h3>
+
+            <p>
+                Successfully completed the NPTEL course
+                <b>Introduction To Industry 4.0 And Industrial Internet Of Things</b>.
+            </p>
+
+            <a href="nptel1.pdf" target="_blank" class="btn">
+                View Certificate
+            </a>
+
+        </div>
+
+        <div class="achievement-card">
+
+            <h3>NPTEL Certification</h3>
+
+            <p>
+                Successfully completed the NPTEL course
+                <b>Privacy and Security in Online Social Media</b>.
+            </p>
+
+            <a href="nptel2.pdf" target="_blank" class="btn">
+                View Certificate
+            </a>
+
+        </div>
+
+        <div class="achievement-card">
+
+            <h3>Internship Achievement</h3>
+
+            <p>
+                Successfully completed internship training at
+                <b>Genplus Training and Consulting Services Pvt Ltd</b>
+                and gained practical experience in software development.
+            </p>
+
+            <a href="internship.pdf" target="_blank" class="btn">
+                View Certificate
+            </a>
+
+        </div>
+
+        <div class="achievement-card">
+
+            <h3>Research Paper Publication</h3>
+
+            <p>
+                Published a research paper on
+                <b>Student Performance Prediction Using Machine Learning Techniques</b>.
+            </p>
+
+            <a href="researchpaper.pdf" target="_blank" class="btn">
+                View Publication
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="experience">
+
+    <h2 class="section-title">Experience</h2>
+
+    <div class="experience-box">
+
+        <h3>Software Development Intern</h3>
+
+        <h4>Genplus Training and Consulting Services Pvt Ltd</h4>
+
+        <p>
+            Completed internship training focused on software development,
+            Java technologies, backend development, debugging, and API integration.
+        </p>
+
+        <a href="internship.pdf" target="_blank" class="btn">
+            View Internship Certificate
+        </a>
+
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="contact-container">
+
+        <a href="#" class="contact-box">
+            <i class="ti ti-mail"></i>
+            bbhavanachandrakant@gmail.com
+        </a>
+
+        <a href="#" class="contact-box">
+            <i class="ti ti-brand-linkedin"></i>
+            www.linkedin.com/in/bhavana-chandrakant-862201322
+           
+        </a>
+
+        <a href="#" class="contact-box">
+            <i class="ti ti-brand-github"></i>
+            https://github.com/BhavanaChandrakant
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+
+    © 2026 Bhavana Chandrakant | Portfolio Website
+
+</footer>
+
+</body>
+</html>
